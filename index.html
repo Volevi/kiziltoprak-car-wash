@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kızıltoprak Car Wash – Bağdat Caddesi, Kadıköy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#faf7f2;--warm:#f3ede3;--paper:#ede6d8;--rust:#c0392b;--rust2:#e04030;--dark:#1c1208;--brown:#4a3520;--text:#2d1f0e;--muted:#8a7560;--border:rgba(74,53,32,0.12);--border2:rgba(74,53,32,0.22);--card:#ffffff;}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5vw;transition:all .35s;}
+    nav.scrolled{background:rgba(250,247,242,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(74,53,32,.06);}
+    .logo{display:flex;flex-direction:column;text-decoration:none;line-height:1.15;}
+    .logo-top{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--rust);letter-spacing:-.3px;}
+    .logo-bot{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+    .nav-links{list-style:none;display:flex;gap:2.2rem;align-items:center;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.05em;transition:color .2s;}
+    .nav-links a:hover{color:var(--text);}
+    .nav-cta{background:var(--rust)!important;color:white!important;padding:.5rem 1.3rem;border-radius:4px;font-size:.78rem!important;font-weight:600!important;}
+    .nav-cta:hover{background:var(--rust2)!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+    .hamburger span{display:block;width:22px;height:1.5px;background:var(--dark);border-radius:1px;}
+
+    /* HERO */
+    #hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;}
+    .hero-left{display:flex;flex-direction:column;justify-content:center;padding:9rem 5vw 5rem 5vw;background:var(--cream);position:relative;z-index:2;}
+    .hero-left::after{content:'';position:absolute;top:0;right:-60px;bottom:0;width:120px;background:var(--cream);transform:skewX(-4deg);z-index:1;}
+    .hero-right{position:relative;overflow:hidden;}
+    .hero-right-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 60% 35%,rgba(192,57,43,.18) 0%,transparent 65%),linear-gradient(160deg,#2d1f0e 0%,#1a0f06 100%);}
+    .hero-right-car{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.08;}
+    .hero-right-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;gap:1.2rem;}
+    .address-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1.8rem 2rem;backdrop-filter:blur(8px);width:100%;max-width:280px;text-align:center;}
+    .ac-street{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.3rem;font-weight:600;}
+    .ac-name{font-family:'DM Serif Display',serif;font-size:1.3rem;color:white;line-height:1.2;}
+    .ac-detail{font-size:.8rem;color:rgba(255,255,255,.45);margin-top:.4rem;}
+    .score-ring{width:140px;height:140px;border-radius:50%;border:2px solid rgba(192,57,43,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(192,57,43,.1);box-shadow:0 0 40px rgba(192,57,43,.15),inset 0 0 40px rgba(192,57,43,.08);}
+    .sr-num{font-family:'DM Serif Display',serif;font-size:3.8rem;color:white;line-height:1;}
+    .sr-stars{color:var(--rust);font-size:.85rem;letter-spacing:2px;margin-top:.2rem;}
+    .sr-label{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:.3rem;}
+
+    .hero-overline{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;animation:fadeUp .7s ease both;}
+    .hero-overline::before{content:'';display:block;width:24px;height:1.5px;background:var(--rust);}
+    h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,6vw,5rem);line-height:1.0;letter-spacing:-1.5px;color:var(--dark);animation:fadeUp .7s .1s ease both;}
+    h1 em{font-style:italic;color:var(--rust);}
+    .hero-desc{font-size:.97rem;color:var(--muted);max-width:400px;margin-top:1.3rem;line-height:1.8;animation:fadeUp .7s .2s ease both;}
+    .hero-loc{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);font-weight:500;margin-top:1.5rem;animation:fadeUp .7s .3s ease both;}
+    .hero-loc a{color:var(--rust);text-decoration:none;font-weight:600;}
+    .hero-loc a:hover{text-decoration:underline;}
+    .hero-btns{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap;animation:fadeUp .7s .4s ease both;}
+
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:600;letter-spacing:.02em;text-decoration:none;border:none;cursor:pointer;transition:all .22s;}
+    .btn-rust{background:var(--rust);color:white;box-shadow:0 4px 16px rgba(192,57,43,.3);}
+    .btn-rust:hover{background:var(--rust2);transform:translateY(-2px);}
+    .btn-wa{background:#25D366;color:white;}
+    .btn-wa:hover{background:#1db954;transform:translateY(-2px);}
+    .btn-outline{background:transparent;color:var(--dark);border:1.5px solid var(--border2);}
+    .btn-outline:hover{background:var(--warm);border-color:var(--brown);}
+
+    .band{background:var(--rust);padding:.7rem 0;overflow:hidden;white-space:nowrap;}
+    .band-inner{display:inline-flex;animation:ticker 20s linear infinite;}
+    .bi{display:inline-flex;align-items:center;gap:.5rem;padding:0 2rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:white;}
+    .bi::before{content:'◆';font-size:.4rem;opacity:.5;}
+    @keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    section{padding:6rem 5vw;}
+    .s-over{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;}
+    .s-over::before{content:'';display:block;width:18px;height:1.5px;background:var(--rust);}
+    h2{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.08;letter-spacing:-1px;color:var(--dark);}
+    h2 em{font-style:italic;color:var(--rust);}
+    .s-desc{color:var(--muted);font-size:.95rem;max-width:500px;margin-top:.8rem;line-height:1.8;}
+
+    /* SERVICES */
+    #hizmetler{background:var(--warm);}
+    .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+    .sc{background:var(--card);border-radius:16px;padding:2rem;border:1px solid var(--border);transition:box-shadow .25s,transform .25s;position:relative;overflow:hidden;}
+    .sc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rust);transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
+    .sc:hover{box-shadow:0 10px 36px rgba(74,53,32,.1);transform:translateY(-4px);}
+    .sc:hover::before{transform:scaleY(1);}
+    .sc-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+    .sc h3{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:.5rem;color:var(--dark);}
+    .sc p{color:var(--muted);font-size:.86rem;line-height:1.65;}
+    .sc.hero-sc{background:var(--rust);border-color:var(--rust);}
+    .sc.hero-sc h3{color:white;}
+    .sc.hero-sc p{color:rgba(255,255,255,.7);}
+
+    /* ABOUT DARK */
+    #hakkinda{background:var(--dark);padding:6rem 5vw;}
+    .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .about-text-col h2{color:white;}
+    .about-text-col h2 em{color:var(--rust);}
+    .about-text-col .s-desc{color:rgba(255,255,255,.45);max-width:100%;}
+    .about-quote{border-left:3px solid var(--rust);padding-left:1.5rem;margin-top:2rem;}
+    .aq-text{font-family:'DM Serif Display',serif;font-size:1.25rem;font-style:italic;color:rgba(255,255,255,.7);line-height:1.5;}
+    .aq-author{font-size:.75rem;color:rgba(255,255,255,.3);margin-top:.6rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;}
+    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+    .ast{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.8rem;transition:background .25s;}
+    .ast:hover{background:rgba(255,255,255,.08);}
+    .ast-num{font-family:'DM Serif Display',serif;font-size:3rem;color:white;line-height:1;}
+    .ast-num span{color:var(--rust);}
+    .ast-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35);font-weight:500;margin-top:.3rem;}
+
+    /* REVIEWS */
+    #yorumlar{background:var(--cream);}
+    .rev-layout{display:grid;grid-template-columns:260px 1fr;gap:4rem;margin-top:3rem;align-items:start;}
+    .rev-score-panel{position:sticky;top:8rem;}
+    .rsp-big{font-family:'DM Serif Display',serif;font-size:6rem;color:var(--dark);line-height:1;}
+    .rsp-stars{color:var(--rust);font-size:1.2rem;letter-spacing:3px;}
+    .rsp-sub{color:var(--muted);font-size:.8rem;margin-top:.4rem;}
+    .rsp-bar-wrap{margin-top:1.5rem;}
+    .rsp-bar{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem;}
+    .rsp-bar-label{font-size:.75rem;font-weight:600;color:var(--muted);width:10px;}
+    .rsp-bar-track{flex:1;height:5px;background:var(--paper);border-radius:100px;overflow:hidden;}
+    .rsp-bar-fill{height:100%;background:var(--rust);border-radius:100px;}
+    .rev-cards{display:flex;flex-direction:column;gap:1.2rem;}
+    .rc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;transition:box-shadow .25s;}
+    .rc:hover{box-shadow:0 8px 30px rgba(74,53,32,.08);}
+    .rc.featured{background:var(--rust);border-color:var(--rust);}
+    .rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
+    .rc-stars{color:var(--rust);font-size:.85rem;letter-spacing:2px;}
+    .rc.featured .rc-stars{color:rgba(255,255,255,.8);}
+    .rc-date{font-size:.72rem;color:var(--muted);font-weight:500;}
+    .rc.featured .rc-date{color:rgba(255,255,255,.5);}
+    .rc p{color:var(--muted);font-size:.9rem;line-height:1.75;}
+    .rc.featured p{color:rgba(255,255,255,.8);}
+    .rc-footer{display:flex;align-items:center;gap:.7rem;margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--border);}
+    .rc.featured .rc-footer{border-top-color:rgba(255,255,255,.2);}
+    .rc-av{width:34px;height:34px;border-radius:50%;background:var(--rust);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:white;flex-shrink:0;}
+    .rc.featured .rc-av{background:rgba(255,255,255,.25);}
+    .rc-name{font-weight:700;font-size:.85rem;color:var(--dark);}
+    .rc.featured .rc-name{color:white;}
+    .rc-meta{font-size:.7rem;color:var(--muted);}
+    .rc.featured .rc-meta{color:rgba(255,255,255,.5);}
+
+    /* INFO */
+    #bilgi{background:var(--paper);padding:4rem 5vw;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .bilgi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;}
+    .bb-label{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin-bottom:.4rem;}
+    .bb-val{font-size:.95rem;color:var(--dark);font-weight:500;line-height:1.5;}
+
+    /* HOURS */
+    #saatler{background:var(--warm);}
+    .hours-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;align-items:start;}
+    .hl{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+    .hl-row{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.4rem;border-bottom:1px solid var(--border);transition:background .18s;}
+    .hl-row:last-child{border-bottom:none;}
+    .hl-row:hover{background:rgba(74,53,32,.04);}
+    .hl-day{font-weight:600;font-size:.9rem;color:var(--dark);}
+    .hl-time{color:var(--muted);font-size:.88rem;}
+    .hr-card{background:var(--rust);border-radius:20px;padding:2.8rem;color:white;margin-bottom:1.2rem;}
+    .hr-icon{font-size:2.5rem;margin-bottom:1rem;}
+    .hr-title{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.1;margin-bottom:.7rem;}
+    .hr-desc{color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.75;margin-bottom:1.8rem;}
+    .hr-detail-card{background:var(--card);border-radius:14px;padding:1.6rem;border:1px solid var(--border);}
+    .hdc-row{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.9rem;}
+    .hdc-row:last-child{margin-bottom:0;}
+    .hdc-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+    .hdc-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:.15rem;}
+    .hdc-val{font-size:.9rem;color:var(--dark);font-weight:500;}
+
+    /* CONTACT */
+    #iletisim{background:var(--cream);}
+    .contact-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;margin-top:3rem;align-items:start;}
+    .c-stack{display:flex;flex-direction:column;gap:1rem;}
+    .cb{display:flex;align-items:center;gap:1.1rem;background:var(--card);border-radius:12px;padding:1.3rem 1.5rem;border:1px solid var(--border);text-decoration:none;color:inherit;transition:box-shadow .22s,transform .22s;}
+    .cb:hover{box-shadow:0 6px 24px rgba(74,53,32,.1);transform:translateY(-2px);}
+    .cb-icon{font-size:1.5rem;flex-shrink:0;}
+    .cb-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:.15rem;}
+    .cb-val{font-size:.93rem;font-weight:600;color:var(--dark);}
+    .cb-wa{border-color:rgba(37,211,102,.25);background:rgba(37,211,102,.04);}
+    .cb-wa:hover{border-color:rgba(37,211,102,.45);}
+    .map-box{border-radius:16px;overflow:hidden;height:400px;border:1px solid var(--border);box-shadow:0 6px 28px rgba(74,53,32,.08);}
+    .map-box iframe{width:100%;height:100%;border:none;display:block;}
+
+    .wa-fab{position:fixed;bottom:2rem;right:2rem;z-index:200;display:flex;align-items:center;gap:.6rem;background:#25D366;color:white;padding:.8rem 1.5rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:.85rem;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s;animation:pulse-g 2.5s infinite;}
+    .wa-fab:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(37,211,102,.6);}
+    @keyframes pulse-g{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 36px rgba(37,211,102,.65);}}
+
+    footer{background:var(--dark);padding:3rem 5vw 2rem;}
+    .ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.08);}
+    .fl-name{font-family:'DM Serif Display',serif;font-size:1.4rem;color:white;}
+    .fl-name span{color:var(--rust);}
+    .fl-sub{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);}
+    .f-links{display:flex;gap:2rem;}
+    .f-links a{color:rgba(255,255,255,.3);text-decoration:none;font-size:.78rem;font-weight:500;transition:color .2s;}
+    .f-links a:hover{color:var(--rust);}
+    .fb{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;flex-wrap:wrap;gap:.8rem;}
+    .f-copy{color:rgba(255,255,255,.2);font-size:.74rem;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    @media(max-width:1000px){
+      #hero{grid-template-columns:1fr;min-height:auto;}
+      .hero-left::after{display:none;}
+      .hero-right{height:320px;}
+      .rev-layout{grid-template-columns:1fr;}
+      .rev-score-panel{position:static;display:flex;align-items:center;gap:2rem;}
+      .rsp-bar-wrap{flex:1;}
+      .about-inner{grid-template-columns:1fr;gap:3rem;}
+      .hours-wrap{grid-template-columns:1fr;gap:2rem;}
+      .contact-layout{grid-template-columns:1fr;gap:2rem;}
+      .bilgi-row{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:700px){
+      .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(250,247,242,.98);padding:1.5rem 5vw;gap:1.2rem;border-bottom:1px solid var(--border);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+      .srv-grid{grid-template-columns:1fr;}
+      section{padding:4.5rem 5vw;}
+      #hakkinda{padding:4.5rem 5vw;}
+      .about-stats{grid-template-columns:1fr 1fr;}
+      .wa-fab span{display:none;}
+      .wa-fab{padding:.9rem;border-radius:50%;}
+      .bilgi-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="logo">
+    <div class="logo-top">Kızıltoprak</div>
+    <div class="logo-bot">Car Wash · Bağdat Caddesi</div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#saatler">Saatler</a></li>
+    <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-overline">Bağdat Caddesi · Feneryolu · Kadıköy</div>
+    <h1>Bağdat<br>Caddesinin<br><em>Kaliteli</em><br>Yıkamacısı</h1>
+    <p class="hero-desc">Ayetullah Bey ve ekibi, aracınıza evindeymiş gibi özen gösteriyor. Her yıkamada aynı kalite, her zaman güler yüz.</p>
+    <div class="hero-loc">
+      <span>📍</span>
+      <span>Feneryolu, <a href="https://maps.app.goo.gl/PjVjxA3P4DkSy9jb6" target="_blank">Bağdat Cad. No:53–59G, İç Kapı:22</a></span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/905320542208" target="_blank" class="btn btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Randevu
+      </a>
+      <a href="#hizmetler" class="btn btn-outline">Hizmetleri Keşfet</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-right-car">
+      <svg viewBox="0 0 600 300" width="90%" fill="none" stroke="white" stroke-width="2">
+        <path d="M60,200 L80,200 Q100,200 120,180 L180,120 Q220,80 300,70 Q380,60 420,120 L480,180 Q500,200 520,200 L540,200 Q560,200 560,220 L560,240 Q560,250 540,250 L520,250 Q510,270 490,270 Q470,270 460,250 L140,250 Q130,270 110,270 Q90,270 80,250 L60,250 Q40,250 40,230 L40,210 Q40,200 60,200 Z"/>
+        <circle cx="110" cy="255" r="20" stroke-width="3"/>
+        <circle cx="490" cy="255" r="20" stroke-width="3"/>
+        <path d="M160,160 L200,100 Q240,60 310,60 L380,60 Q430,80 450,160 Z" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="hero-right-content">
+      <div class="score-ring">
+        <div class="sr-num">5.0</div>
+        <div class="sr-stars">★★★★★</div>
+        <div class="sr-label">8 Yorum · Mükemmel</div>
+      </div>
+      <div class="address-card">
+        <div class="ac-street">Adres</div>
+        <div class="ac-name">Bağdat Cad.<br>No:53–59G</div>
+        <div class="ac-detail">Feneryolu, Kadıköy / İstanbul</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="band-inner">
+    <span class="bi">İç Dış Yıkama</span><span class="bi">Detaylı Temizlik</span><span class="bi">Güler Yüzlü Hizmet</span><span class="bi">Kaliteli İşçilik</span><span class="bi">5.0 Puan</span><span class="bi">Bağdat Caddesi</span><span class="bi">08:00–21:00</span>
+    <span class="bi">İç Dış Yıkama</span><span class="bi">Detaylı Temizlik</span><span class="bi">Güler Yüzlü Hizmet</span><span class="bi">Kaliteli İşçilik</span><span class="bi">5.0 Puan</span><span class="bi">Bağdat Caddesi</span><span class="bi">08:00–21:00</span>
+  </div>
+</div>
+
+<section id="hizmetler">
+  <div class="s-over">Sunduğumuz Hizmetler</div>
+  <h2>Temiz Araba,<br><em>Mutlu Sürücü</em></h2>
+  <p class="s-desc">Her araç ayrı özen ister. Ayetullah Bey liderliğinde ekibimiz her seferinde aynı titizlikle çalışır.</p>
+  <div class="srv-grid reveal">
+    <div class="sc hero-sc"><span class="sc-icon">🚿</span><h3>İç &amp; Dış Yıkama</h3><p>İçten dışa kapsamlı yıkama. Koltuklar, kapı cepleri, cam kenarları — her noktaya dikkat gösteriyoruz.</p></div>
+    <div class="sc"><span class="sc-icon">✨</span><h3>Detaylı Temizlik</h3><p>Araç köşe bucak gözden geçirilir. Gizli kirler bile temizlenir, her ziyarette gerçek bir detayling deneyimi.</p></div>
+    <div class="sc"><span class="sc-icon">💧</span><h3>Cam &amp; Jant Temizliği</h3><p>Kireç lekesi, toz ve fren tozu — camlar pırıl pırıl, jantlar tertemiz çıkar.</p></div>
+    <div class="sc"><span class="sc-icon">🪑</span><h3>Koltuk &amp; Döşeme</h3><p>Derin leke ve kir giderme ile koltuklar ve döşemeler özenle temizlenir, araç içi yenilenir.</p></div>
+    <div class="sc"><span class="sc-icon">🌬️</span><h3>İç Dezenfeksiyon</h3><p>Araç içindeki kötü kokuları ve mikroorganizmaları gidererek hijyenik bir sürüş ortamı oluşturuyoruz.</p></div>
+    <div class="sc"><span class="sc-icon">🛡️</span><h3>Boya Koruma &amp; Cila</h3><p>Araç lakını koruyan, parlaklığını artıran ve çiziklere karşı koruma sağlayan cila uygulaması.</p></div>
+  </div>
+</section>
+
+<section id="hakkinda" style="background:var(--dark);padding:6rem 5vw;">
+  <div class="about-inner reveal">
+    <div class="about-text-col">
+      <div class="s-over" style="color:rgba(255,255,255,.4);">Neden Bizi Seçmelisiniz</div>
+      <h2 style="color:white;">Ayetullah Bey'in<br><em>Dokunuşu</em></h2>
+      <p class="s-desc" style="max-width:100%;color:rgba(255,255,255,.45);">Bağdat Caddesi'nin tam kalbinde, Feneryolu'nda bulunuyoruz. Müşterilerimiz bizi "tertemiz, özenli, güler yüzlü" olarak tanımlıyor. Bu sözler bizim en büyük ödülümüz.</p>
+      <div class="about-quote">
+        <div class="aq-text">"Kaliteli işçilik, güler yüzlü hizmet. Teşekkürler."</div>
+        <div class="aq-author">— Mehmet Ali Özdemir, Google Yorumu</div>
+      </div>
+      <div style="margin-top:2rem;"><a href="https://wa.me/905320542208" target="_blank" class="btn btn-rust">Randevu Al →</a></div>
+    </div>
+    <div class="about-stats">
+      <div class="ast"><div class="ast-num">5<span>.0</span></div><div class="ast-label">Google Puanı</div></div>
+      <div class="ast"><div class="ast-num">8<span>+</span></div><div class="ast-label">Memnun Müşteri</div></div>
+      <div class="ast"><div class="ast-num">21<span>:00</span></div><div class="ast-label">Kapanış Saati</div></div>
+      <div class="ast"><div class="ast-num">7<span>/7</span></div><div class="ast-label">Her Gün Açık</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar">
+  <div class="s-over">Müşteri Yorumları</div>
+  <h2>Ne Diyorlar?</h2>
+  <div class="rev-layout reveal">
+    <div class="rev-score-panel">
+      <div>
+        <div class="rsp-big">5.0</div>
+        <div class="rsp-stars">★★★★★</div>
+        <div class="rsp-sub">8 Google yorumu</div>
+      </div>
+      <div class="rsp-bar-wrap">
+        <div class="rsp-bar"><span class="rsp-bar-label">5</span><div class="rsp-bar-track"><div class="rsp-bar-fill" style="width:100%"></div></div></div>
+        <div class="rsp-bar"><span class="rsp-bar-label">4</span><div class="rsp-bar-track"><div class="rsp-bar-fill" style="width:0%"></div></div></div>
+        <div class="rsp-bar"><span class="rsp-bar-label">3</span><div class="rsp-bar-track"><div class="rsp-bar-fill" style="width:0%"></div></div></div>
+        <div class="rsp-bar"><span class="rsp-bar-label">2</span><div class="rsp-bar-track"><div class="rsp-bar-fill" style="width:0%"></div></div></div>
+        <div class="rsp-bar"><span class="rsp-bar-label">1</span><div class="rsp-bar-track"><div class="rsp-bar-fill" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <div class="rev-cards">
+      <div class="rc featured">
+        <div class="rc-top"><div class="rc-stars">★★★★★</div><div class="rc-date">1 ay önce</div></div>
+        <p>"Ellerinize sağlık Ayetullah Bey, çok ilgilendi — tertemiz çıktı araba. Ellerine sağlık! Bir daha geleceğim kesinlikle."</p>
+        <div class="rc-footer"><div class="rc-av">FO</div><div><div class="rc-name">Furkan Arda Ortoğlu</div><div class="rc-meta">1 ay önce · Google</div></div></div>
+      </div>
+      <div class="rc">
+        <div class="rc-top"><div class="rc-stars">★★★★★</div><div class="rc-date">1 ay önce</div></div>
+        <p>"Arabamı götürdüm, çok temiz ve özenli yıkadılar. Sonuçtan gerçekten çok memnun kaldım, tavsiye ederim."</p>
+        <div class="rc-footer"><div class="rc-av">BA</div><div><div class="rc-name">Bahtiyar Atlı</div><div class="rc-meta">1 ay önce · Google</div></div></div>
+      </div>
+      <div class="rc">
+        <div class="rc-top"><div class="rc-stars">★★★★★</div><div class="rc-date">8 ay önce</div></div>
+        <p>"Kaliteli işçilik, güler yüzlü hizmet. Teşekkürler. Bağdat Caddesi'nde bu kalitede bir yıkamacı bulmak gerçekten değerli."</p>
+        <div class="rc-footer"><div class="rc-av">MÖ</div><div><div class="rc-name">Mehmet Ali Özdemir</div><div class="rc-meta">8 ay önce · Google</div></div></div>
+      </div>
+      <div style="text-align:center;padding:1rem 0;">
+        <a href="https://maps.app.goo.gl/PjVjxA3P4DkSy9jb6" target="_blank" class="btn btn-outline">Google'da Tüm Yorumları Gör →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="bilgi">
+  <div class="bilgi-row reveal">
+    <div><div class="bb-label">Adres</div><div class="bb-val">Bağdat Cad. No:53–59G<br>İç Kapı No:22, Feneryolu<br>Kadıköy / İstanbul</div></div>
+    <div><div class="bb-label">Telefon</div><div class="bb-val">0532 054 22 08</div></div>
+    <div><div class="bb-label">Puan</div><div class="bb-val">5.0 / 5.0 ★★★★★<br>8 Google Yorumu</div></div>
+    <div><div class="bb-label">Saatler</div><div class="bb-val">Her Gün<br>08:00 – 21:00</div></div>
+  </div>
+</div>
+
+<section id="saatler">
+  <div class="s-over">Çalışma Saatleri</div>
+  <h2>Haftanın Her Günü<br><em>08:00 – 21:00</em></h2>
+  <div class="hours-wrap reveal">
+    <div class="hl">
+      <div class="hl-row"><span class="hl-day">Pazartesi</span><span class="hl-time">08:00 – 21:00</span></div>
+      <div class="hl-row"><span class="hl-day">Salı</span><span class="hl-time">08:00 – 21:00</span></div>
+      <div class="hl-row"><span class="hl-day">Çarşamba</span><span class="hl-time">08:00 – 21:00</span></div>
+      <div class="hl-row"><span class="hl-day">Perşembe</span><span class="hl-time">08:00 – 21:00</span></div>
+      <div class="hl-row"><span class="hl-day">Cuma</span><span class="hl-time">08:00 – 21:00</span></div>
+      <div class="hl-row"><span class="hl-day">Cumartesi</span><span class="hl-time">08:00 – 21:00</span></div>
+      <div class="hl-row"><span class="hl-day">Pazar</span><span class="hl-time">08:00 – 21:00</span></div>
+    </div>
+    <div>
+      <div class="hr-card">
+        <div class="hr-icon">🌟</div>
+        <div class="hr-title">Her Gün Sizin İçin Açığız</div>
+        <div class="hr-desc">Sabahın erkeninden akşam 21:00'a kadar, haftanın 7 günü Bağdat Caddesi'nde hizmetinizdeyiz. Randevu için WhatsApp'tan yazmanız yeterli.</div>
+        <a href="https://wa.me/905320542208" target="_blank" class="btn btn-outline" style="background:white;color:var(--rust);border-color:white;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp'tan Yaz
+        </a>
+      </div>
+      <div class="hr-detail-card">
+        <div class="hdc-row"><span class="hdc-icon">📍</span><div><div class="hdc-label">Konum</div><div class="hdc-val">Bağdat Cad. No:53–59G, İç Kapı:22<br>Feneryolu, Kadıköy</div></div></div>
+        <div class="hdc-row"><span class="hdc-icon">📞</span><div><div class="hdc-label">Telefon</div><div class="hdc-val">0532 054 22 08</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="s-over">İletişim &amp; Konum</div>
+  <h2>Bize<br><em>Ulaşın</em></h2>
+  <div class="contact-layout reveal">
+    <div>
+      <div class="c-stack">
+        <a href="https://wa.me/905320542208" target="_blank" class="cb cb-wa">
+          <span class="cb-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+          <div><div class="cb-label">WhatsApp</div><div class="cb-val">0532 054 22 08</div></div>
+        </a>
+        <a href="tel:+905320542208" class="cb"><span class="cb-icon">📞</span><div><div class="cb-label">Telefon</div><div class="cb-val">0532 054 22 08</div></div></a>
+        <div class="cb" style="cursor:default;"><span class="cb-icon">📍</span><div><div class="cb-label">Adres</div><div class="cb-val">Feneryolu, Bağdat Cad. No:53–59G<br>İç Kapı No:22, Kadıköy / İstanbul</div></div></div>
+        <div class="cb" style="cursor:default;"><span class="cb-icon">🕗</span><div><div class="cb-label">Çalışma Saatleri</div><div class="cb-val">Her Gün: 08:00 – 21:00</div></div></div>
+      </div>
+      <a href="https://maps.app.goo.gl/PjVjxA3P4DkSy9jb6" target="_blank" class="btn btn-rust" style="margin-top:1.5rem;display:inline-flex;">🗺️ Google Haritalar'da Aç</a>
+    </div>
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3012.5!2d29.0620!3d40.9760!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zS8SxesExbHRvcHJhaw!5e0!3m2!1str!2str!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Kızıltoprak Car Wash"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">
+    <div><div class="fl-name"><span>Kızıltoprak</span> Car Wash</div><div class="fl-sub">Bağdat Caddesi · Feneryolu · Kadıköy</div></div>
+    <div class="f-links"><a href="#hizmetler">Hizmetler</a><a href="#yorumlar">Yorumlar</a><a href="#saatler">Saatler</a><a href="#iletisim">İletişim</a></div>
+  </div>
+  <div class="fb">
+    <div class="f-copy">© 2025 Kızıltoprak Car Wash · Bağdat Cad. No:53–59G, Kadıköy / İstanbul</div>
+    <div class="f-copy">⭐ 5.0 / 5.0 · 8 Google Yorumu</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/905320542208" target="_blank" class="wa-fab">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+  const ham=document.getElementById('hamburger'),nav=document.getElementById('navLinks');
+  ham.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
